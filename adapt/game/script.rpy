@@ -16,7 +16,8 @@ label start:
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
 
-    scene bg maths with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
@@ -33,9 +34,9 @@ label start:
         "Yes. Why?":
             jump questionOnBoard
         "No, I don't remember what happened":
-            jump explain
+            jump explainBest
 
-label explain:
+label explainBest:
     show bri concern
     b "Look at me. I am your bestfriend. And you are Evie."
     b "Its almost like the dream you told me about. Do you remember which dream I am talking about."
@@ -49,6 +50,8 @@ label questionOnBoard:
     b "Oh good! Lesson is about to start"
     hide bri 
     "You look ahead, and find unsolvable maths questions staring back"
+    scene bg question:
+        zoom 1.875
     show teach
     "You look at the teacher and  see his lanyard saying Mr Freeman"
     t "Good to see the chatter has died down... Now lets focus on the starter on the board"
@@ -74,12 +77,14 @@ label workOut:
             jump lost
 
 label answered:
+    scene bg classroom with dissolve:
+        zoom 1.875
     hide teach
     show teach at left
     hide bri
     show bri at right
     t "Ah I am proud of you, just like I expected"
-    show Bri proud
+    show bri proud at right
     t "I will leave you guys to it"
     hide teach
     "You let out a sigh after that drilling maths question."
@@ -100,16 +105,18 @@ label answered:
             jump fake
         "I dream a lot, which dream?":
             l "The real Evie won't say that."
-            jump lost
+            jump fake
 
 label fake:
     l "Don't slip up like this again."
-    l "Next time someone asks you about your dream, say you got a bad headache trying to remember it"
+    l "Next time someone asks you about your dream, say you remember it"
     l "At least pretend to act like Evie, if you slip up, then something bad will happen"
     "You decide to investigate who is giving advice. You turn around suddenly trying to catch them from shock"
-    scene bg wall
+    scene bg wall:
+        zoom 1.875
     "You see no one was behind you."
-    scene bg room with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
     show bri
     b "Who were you talking to?"
     menu:
@@ -119,7 +126,7 @@ label fake:
         "Oh myself":
             b "Oh yeah, I forgot how often you do that!"
             jump endMaths
-        "No one. Must have been the wind":
+        "No one.     Must have been the wind":
             b "The wind hahaha, you are in a fun mood after solving that maths question"
             jump endMaths
 
@@ -130,12 +137,15 @@ label endMaths:
     t "Remember the thing that is happening at lunch"
     "You consider asking Brianna about what will happen at lunch but decide against it, following Lina's tips"
     t "CLASS DISMISSED"
+    hide teach
+    show bri
     b "Lets go"
     "You sit still, still thinking about lunch"
     b "Lets go?"
     "You stand up and enter the hallway"
-    scene bg hallway with dissolve
-    people around you "HEY EVIE!"
+    scene bg hallway with dissolve:
+        zoom 1.875
+    "People around you greet you!"
     "You turn to ask Brianna why they all know you, but Lina's warning echoes in your mind"
     b "Hurry up slow coach, only one more lesson till lunch!"
     l "You have Economics"
@@ -153,7 +163,8 @@ label endMaths:
             jump lost
 
 label econLesson:
-    scene bg econ with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
     show pat at right
     p "So everyone get out your econ  textbooks and turn to page 28"
     b "You do have your book right?"
@@ -210,7 +221,8 @@ label gotTextbook:
 label shareTextbook:
     hide bri
     hide pat
-    scene textBook with dissolve
+    scene textBook with dissolve:
+        zoom 1.875
     "You notice doodles around the page and random highlights."
     "Random words are highlighted, you try to read them in order."
     "L.I.N.A. You. Won't. be. able. to. see. her. She. Is. everywhere."
@@ -241,7 +253,8 @@ label infoLina:
 label readTextbook:
     hide bri 
     "You hear a loud crash and look up"
-    scene bg econ with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
     show pat scared at left
     "You see Mr Freeman enter the classroom"
     show teach angry at right
@@ -254,7 +267,8 @@ label readTextbook:
     b "TURN AROUND EVIE, PUT YOUR HEAD DOWN"
     hide teach
     hide pat
-    scene bg head
+    scene bg head:
+        zoom 1.875
     b "Stay that way until I tell you."
     "You hear a loud thud, curiosity gets you"
     menu:
@@ -267,29 +281,104 @@ label endEcon:
     "You hear the door open and slam shut."
     p "class, dismissed."
     b "You can open your eyes now!"
-    scene bg econ with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
     b "Lets go to lunch"
     "You remember Lina's warning"
     l "GO, move yourself"
-    scene bg hall with dissolve
+    scene bg hall with dissolve:
+        zoom 1.875
     "Brianna holds your hand and guides you to a hall and the both of you sit down."
     jump lunch
 
 label lunch:
-    show teach at left
+    show teach sad at left
     show pat hurt at right
     t "Most of you already know what this assembly is about."
     p "It's about Lina"
     l "I told them not to"
     "You turn around to try find her"
     l "Look in a mirror"
-    scene bg mirror with dissolve
+    scene bg mirror with dissolve:
+        zoom 1.875
     l "This is what I looked like"
+    "You think, why is she talking in past tense and then you try to remember but feel a headache"
+    l "We were coming back from our trip"
+    t "And it was snowing quite heavily"
+    l "We had an argument"
+    p "And the parents, us, were arguing as well"
+    "You feel Brianna's hand on your leg"
+    l "We didn't realise"
+    t "A cat was crossing the road"
+    p "I swerved the car as fast as I could"
+    t "But the side of the car... banged hard into the lampost."
+    l "And you lost me"
+    scene bg street with dissolve:
+        zoom 1.875
+    "You try very hard and remember slight bit of that night."
+    "You consider between finding out why your parents were arguing and leaving the situaton be"
+    menu:
+        "Continue to find out why parents were arguing":
+            jump office
+        "Leave the situation be":
+            jump won
 
+label office:
+    b "I think you should talk this out with your parents."
+    hide Brianna
+    p "Follow us to our office"
+    hide pat 
+    hide teach
+    scene bg hallway with dissolve:
+        zoom 1.875
+    "People around you greet you and shout your name"
+    l "Notice how they weren't nice and just pitied you"
+    scene bg office with dissolve:
+        zoom 1.875
+    show teach at right
+    show pat at left
+    p "We were... always ... suspecting-"
+    t "Whats your question. You looked like you had a question."
+    p "But shouldn't we justify ourselves first?"
+    t "Quiet. Let her talk."
+    "You consider your question"
+    menu:
+        "What were you two arguing about that night?":
+            jump explain
+        "I forgot":
+            l "You should have asked a question"
+            jump loser
+        "Why don't I remember much?":
+            jump forget
 
+label explain:
+    p "See, we should have explained from the start."
+    t "So your mother and I have been having disagreements. We don't have the same interests."
+    p "We were agruing about one our diferent interests and it got heated"
+    "You ask about the economics lesson"
+    t "Hahahahaha, you see, that was a silly test, to check if you remembered your own parents! Don't worry, it was just make up"
+    p "See, it came of when we came in here"
+    "You ask why you cannot remember much"
+    jump forget
+
+label forget:
+    p "The accident was quite strong as it injured both you and your twin heavily"
+    t "You lost your memories and so your mum and I decided to check if you had truly recovered your memories"
+    p "And turns out you lost your memories but were quite good at masking it!"
+    "WELLDONE"
+    jump won
 
 label lost:
-    scene bg lost
+    scene bg lost:
+        zoom 1.875
     "You lost"
+    return
 
     # This ends the game.
+
+label won:
+    scene bg won:
+        zoom 1.875
+    "YOU WON!!! HURRAH"
+    return
+    #ends the game ;)
