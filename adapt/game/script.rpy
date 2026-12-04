@@ -8,6 +8,19 @@ define t = Character("Mr Freeman", colour ="#cbc8ff")
 define l = Character("Lina", colour= "#ffc8d4")
 define p = Character("Miss Patel", colour="#ffdbbb")
 
+image bri = im.Scale("bri.png", 1024, 1024) #Enter specific numbers <--
+image bri concern= im.Scale("bri concern.png", 1024, 1024) #Enter specific numbers <--
+image bri happy= im.Scale("bri happy.png", 1024, 1024) #Enter specific numbers <--
+
+image teach = im.Scale("teach.png", 1024, 1024) #Enter specific numbers <--
+image teach angry= im.Scale("teach angry.png", 1024, 1024) #Enter specific numbers <--
+image teach proud= im.Scale("teach proud.png", 1024, 1024) #Enter specific numbers <--
+
+image pat = im.Scale("pat.png", 1024, 1024) #Enter specific numbers <--
+image pat hurt= im.Scale("pat hurt.png", 1024, 1024) #Enter specific numbers <--
+image pat proud= im.Scale("pat proud.png", 1024, 1024) #Enter specific numbers <--
+
+
 # The game starts here.
 
 label start:
@@ -26,7 +39,7 @@ label start:
     show bri
 
     # These display lines of dialogue.
-    "You wake up and the only thing you remember is your name, Evie"
+    "You wake up and the only thing you remember is your name, Evie. ALSO pretend to remember your dream"
     b "Umm, hello?"
 
     b "You kinda spaced out there... Are you feeling ok?"
@@ -84,11 +97,11 @@ label answered:
     hide bri
     show bri at right
     t "Ah I am proud of you, just like I expected"
-    show bri proud at right
+    show bri happy at right
     t "I will leave you guys to it"
     hide teach
     "You let out a sigh after that drilling maths question."
-    b "Knew you wouldn't embaress me"
+    b "Knew you wouldn't embarrass me"
     hide bri
     "You feel a poke on your shoulder"
     l "Shhhh, don't turn around. I have a question"
@@ -117,7 +130,7 @@ label fake:
     "You see no one was behind you."
     scene bg classroom with dissolve:
         zoom 1.875
-    show bri
+    show bri happy
     b "Who were you talking to?"
     menu:
         "Lina":
@@ -219,7 +232,7 @@ label gotTextbook:
             jump loser
 
 label shareTextbook:
-    hide bri
+    hide bri concern
     hide pat
     scene textBook with dissolve:
         zoom 1.875
@@ -246,7 +259,7 @@ label infoLina:
             b "You silly goose"
             jump readTextbook
         "Yea it feels like she is everywhere":
-            show bri caring
+            show bri happy
             b "She was only your twin, its ok to feel that way"
             jump readTextbook
 
@@ -255,7 +268,7 @@ label readTextbook:
     "You hear a loud crash and look up"
     scene bg classroom with dissolve:
         zoom 1.875
-    show pat scared at left
+    show pat at left
     "You see Mr Freeman enter the classroom"
     show teach angry at right
     t "HOW. DARE. YOU."
@@ -263,7 +276,6 @@ label readTextbook:
     l "Yeah. She better be."
     t "I will see you at lunch"
     "You see Mr Freeman pick up a chair"
-    show teach chair
     b "TURN AROUND EVIE, PUT YOUR HEAD DOWN"
     hide teach
     hide pat
@@ -284,15 +296,17 @@ label endEcon:
     scene bg classroom with dissolve:
         zoom 1.875
     b "Lets go to lunch"
+    show bri concern
     "You remember Lina's warning"
     l "GO, move yourself"
     scene bg hall with dissolve:
         zoom 1.875
     "Brianna holds your hand and guides you to a hall and the both of you sit down."
+    hide bri concern
     jump lunch
 
 label lunch:
-    show teach sad at left
+    show teach at left
     show pat hurt at right
     t "Most of you already know what this assembly is about."
     p "It's about Lina"
@@ -325,7 +339,7 @@ label lunch:
 
 label office:
     b "I think you should talk this out with your parents."
-    hide Brianna
+    hide bri
     p "Follow us to our office"
     hide pat 
     hide teach
@@ -377,8 +391,7 @@ label lost:
     # This ends the game.
 
 label won:
-    scene bg won:
-        zoom 1.875
+    scene bg won
     "YOU WON!!! HURRAH"
     return
     #ends the game ;)
