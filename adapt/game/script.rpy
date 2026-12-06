@@ -63,7 +63,7 @@ label questionOnBoard:
     b "Oh good! Lesson is about to start"
     hide bri 
     "You look ahead, and find unsolvable maths questions staring back"
-    scene bg question:
+    scene bg board:
         zoom 1.875
     show teach
     "You look at the teacher and  see his lanyard saying Mr Freeman"
@@ -156,7 +156,7 @@ label endMaths:
     "You sit still, still thinking about lunch"
     b "Lets go?"
     "You stand up and enter the hallway"
-    scene bg hallway with dissolve:
+    scene bg hall with dissolve:
         zoom 1.875
     "People around you greet you!"
     "You turn to ask Brianna why they all know you, but Lina's warning echoes in your mind"
@@ -234,7 +234,7 @@ label gotTextbook:
 label shareTextbook:
     hide bri concern
     hide pat
-    scene textBook with dissolve:
+    scene bg textbook with dissolve:
         zoom 1.875
     "You notice doodles around the page and random highlights."
     "Random words are highlighted, you try to read them in order."
@@ -299,7 +299,7 @@ label endEcon:
     show bri concern
     "You remember Lina's warning"
     l "GO, move yourself"
-    scene bg hall with dissolve:
+    scene bg classroom with dissolve:
         zoom 1.875
     "Brianna holds your hand and guides you to a hall and the both of you sit down."
     hide bri concern
@@ -312,11 +312,11 @@ label lunch:
     p "It's about Lina"
     l "I told them not to"
     "You turn around to try find her"
-    l "Look in a mirror"
-    scene bg mirror with dissolve:
-        zoom 1.875
-    l "This is what I looked like"
-    "You think, why is she talking in past tense and then you try to remember but feel a headache"
+    #l "Look in a mirror"
+    #scene bg mirror with dissolve:
+        #zoom 1.875
+    #l "This is what I looked like"
+    "You think, why is she talking in past ten  se and then you try to remember but feel a headache"
     l "We were coming back from our trip"
     t "And it was snowing quite heavily"
     l "We had an argument"
@@ -327,8 +327,6 @@ label lunch:
     p "I swerved the car as fast as I could"
     t "But the side of the car... banged hard into the lampost."
     l "And you lost me"
-    scene bg street with dissolve:
-        zoom 1.875
     "You try very hard and remember slight bit of that night."
     "You consider between finding out why your parents were arguing and leaving the situaton be"
     menu:
@@ -343,7 +341,7 @@ label office:
     p "Follow us to our office"
     hide pat 
     hide teach
-    scene bg hallway with dissolve:
+    scene bg hall with dissolve:
         zoom 1.875
     "People around you greet you and shout your name"
     l "Notice how they weren't nice and just pitied you"
